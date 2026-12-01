@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Test
 class Day01Test {
     @Test
     fun solve() {
-        val ans = Day01().solve("""
+        val ans = Day01().solve(
+            """
             57
             57
             55
@@ -28,10 +29,11 @@ class Day01Test {
             43
             43
             76
-        """.trimIndent())
+        """.trimIndent()
+        )
 
-        Assertions.assertEquals(186276,ans.first)
-        Assertions.assertEquals(193050,ans.second)
+        Assertions.assertEquals(186276, ans.first)
+        Assertions.assertEquals(193050, ans.second)
     }
 
 }
