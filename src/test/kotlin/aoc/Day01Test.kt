@@ -1,12 +1,12 @@
-import aoc.Day01
+package aoc
+
 import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
 class Day01Test {
     @Test
     fun solve() {
-        val ans = Day01.solve("""
+        val ans = Day01().solve("""
             57
             57
             55
