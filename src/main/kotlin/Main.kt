@@ -1,16 +1,74 @@
 package aoc
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import java.io.File
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+fun main() {
+
+    val days = listOf<Day>(
+        Day01(),
+    )
+
+    for (day in 1..1) {
+        println(fmtDay(day))
+        val result = days[day - 1].solve(readInput(day))
+        val answer = readAns(day)
+
+        check(result.first, answer.first)
+        check(result.second, answer.second)
+        println()
     }
+}
+
+private fun fmtDay(day: Int): String = "day${day.toString().padStart(2, '0')}"
+
+fun readInput(day: Int) = readInput(fmtDay(day))
+
+fun readInput(day: String): String {
+    return File("src/main/resources/inputs/$day.txt").readText()
+}
+
+fun readAns(day: Int) = readAns(fmtDay(day))
+
+fun readAns(day: String): Pair<Long, Long> {
+    try {
+        val str = File("src/main/resources/answer/$day.txt").readText()
+        val split = str.split(", ")
+
+        return Pair(split[0].toLong(), split[1].toLong())
+    } catch (_: Exception) {
+        return Pair(0, 0)
+    }
+}
+
+fun check(result: Long, answer: Long) {
+    if (answer == 0L) {
+        printlnUnknown("${result}")
+        return
+    }
+    if (result != answer) {
+        printlnErr("${result} != ${answer}")
+    } else {
+        printlnOk("${result}")
+    }
+}
+
+fun printlnOk(str: String) {
+    val green = "\u001b[32m"
+    val reset = "\u001b[0m"
+
+    println(green + str + reset)
+}
+
+fun printlnUnknown(str: String) {
+    val blue = "\u001b[34m"
+    val reset = "\u001b[0m"
+
+    println(blue + str + reset)
+}
+
+fun printlnErr(str: String) {
+    val red = "\u001b[31m"
+    val reset = "\u001b[0m"
+
+    println(red + str + reset)
 }
