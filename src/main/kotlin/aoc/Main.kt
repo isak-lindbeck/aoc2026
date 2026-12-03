@@ -7,9 +7,10 @@ fun main() {
     val days = listOf<Day>(
         Day01(),
         Day02(),
+        Day03(),
     )
 
-    for (day in 1..2) {
+    for (day in 1..3) {
         println(fmtDay(day))
         val result = days[day - 1].solve(readInput(day))
         val answer = readAns(day)
