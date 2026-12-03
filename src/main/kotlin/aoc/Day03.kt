@@ -1,27 +1,9 @@
 package aoc
 
+import aoc.utils.CharMatrix
+
 
 class Day03 : Day() {
-
-    class CharMatrix(val str: String, val width: Int, val height: Int, val default: Char?) {
-
-        constructor(str: String, default: Char?) : this(
-            str.replace("\n", ""),
-            str.lines()[0].length,
-            str.lines().size,
-            default
-        )
-
-        operator fun get(x: Int, y: Int): Char {
-            if (x < 0 || y < 0) {
-                return default!!
-            }
-            if (x >= width || y >= height) {
-                return default!!
-            }
-            return str[((height - (y + 1)) * width) + x]
-        }
-    }
 
     override fun solve(input: String): Pair<Long, Long> {
         val matrix = CharMatrix(input, '.')
@@ -36,7 +18,8 @@ class Day03 : Day() {
                 val dx = x2 - x1
                 val dy = y2 - y1
 
-                // double the coordinate values to represent halves with odd numbers, dx, dy implicitly halved
+                // double the coordinate values to represent halves with odd numbers
+                // dx, dy implicitly halved
                 val x3 = (x1 * 2) + dx - dy
                 val y3 = (y1 * 2) + dy + dx
 
