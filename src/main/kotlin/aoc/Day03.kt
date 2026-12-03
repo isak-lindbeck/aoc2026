@@ -35,23 +35,23 @@ class Day03 : Day() {
 
                 val dx = x2 - x1
                 val dy = y2 - y1
+                
+                // double the coordinate values to represent halves with odd numbers, dx, dy implicitly halved
+                val x3 = (x1 * 2) + dx - dy
+                val y3 = (y1 * 2) + dy + dx
 
-                // x10 coordinate to represent halves with 5 
-                val middleX = (x1 * 10) + (dx * 5)
-                val middleY = (y1 * 10) + (dy * 5)
-
+                val x4 = (x1 * 2) + dx + dy
+                val y4 = (y1 * 2) + dy - dx
+                
                 // discard if any half coordinates
-                val x3 = middleX - (dy * 5)
-                val y3 = middleY + (dx * 5)
-                if (x3 % 10 != 0 || y3 % 10 != 0 || matrix[x3 / 10, y3 / 10] != '#') continue
-
-                val x4 = middleX + (dy * 5)
-                val y4 = middleY - (dx * 5)
-                if (x4 % 10 != 0 || y4 % 10 != 0 || matrix[x4 / 10, y4 / 10] != '#') continue
-
-                sum2++
+                if (x3 % 2 != 0 || y3 % 2 != 0) continue
+                if (x4 % 2 != 0 || y4 % 2 != 0) continue
+                
+                if (matrix[x3 / 2, y3 / 2] != '#') continue
+                if (matrix[x4 / 2, y4 / 2] != '#') continue
 
                 if (dx == dy) sum1++
+                sum2++
             }
         }
 
