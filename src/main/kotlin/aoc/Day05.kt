@@ -10,21 +10,21 @@ class Day05 : Day() {
 
         val functions = split.map(::toFunction) + toFunction("noop")
         
-        val numbersThreeFunctions = mutableSetOf<Int>()
+        val numbers1 = mutableSetOf<Int>()
         for (f1 in functions) for (f2 in functions) for (f3 in functions) {
             val value = f1(f2(f3(0)))
-            numbersThreeFunctions.add(value)
+            numbers1.add(value)
         }
         
-        val numbersInfiniteFunctions = mutableSetOf<Int>()
+        val numbers2 = mutableSetOf<Int>()
         fun calc(i: Int) {
             if (i >= 10_000) return
-            if (!numbersInfiniteFunctions.add(i)) return
+            if (!numbers2.add(i)) return
             for (f in functions) calc(f(i))
         }
         calc(0)        
 
-        return Pair(numbersThreeFunctions.sum().toLong(), numbersInfiniteFunctions.sum().toLong())
+        return Pair(numbers1.sum().toLong(), numbers2.sum().toLong())
     }
 
     private fun toFunction(str: String): (Int) -> Int = when {
