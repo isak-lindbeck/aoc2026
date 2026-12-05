@@ -9,20 +9,20 @@ class Day05 : Day() {
             .split("][")
 
         val functions = split.map(::toFunction) + toFunction("noop")
-        
+
         val numbers1 = mutableSetOf<Int>()
         for (f1 in functions) for (f2 in functions) for (f3 in functions) {
             val value = f1(f2(f3(0)))
             numbers1.add(value)
         }
-        
+
         val numbers2 = mutableSetOf<Int>()
         fun calc(i: Int) {
             if (i >= 10_000) return
             if (!numbers2.add(i)) return
             for (f in functions) calc(f(i))
         }
-        calc(0)        
+        calc(0)
 
         return Pair(numbers1.sum().toLong(), numbers2.sum().toLong())
     }
@@ -34,10 +34,6 @@ class Day05 : Day() {
         str == "bksp" -> { i: Int -> i / 10 }
         str == "oct" -> { i: Int -> String.format("%o", i).toInt() }
         str == "noop" -> { i -> i }
-        else -> { i: Int ->
-            i.toString()
-                .replace(str.first(), str.last())
-                .toInt()
-        }
+        else -> { i: Int -> i.toString().replace(str.first(), str.last()).toInt() }
     }
 }
