@@ -9,9 +9,10 @@ fun main() {
         Day02(),
         Day03(),
         Day04(),
+        Day05(),
     )
 
-    for (day in 4..4) {
+    for (day in days.size ..days.size) {
         println(fmtDay(day))
         val result = days[day - 1].solve(readInput(day))
         val answer = readAns(day)
