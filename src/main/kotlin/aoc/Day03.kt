@@ -5,7 +5,7 @@ import aoc.utils.CharMatrix
 
 class Day03 : Day() {
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         val matrix = CharMatrix(input, '.')
         var sum1 = 0L
         var sum2 = 0L
@@ -38,6 +38,6 @@ class Day03 : Day() {
             }
         }
 
-        return Pair(sum1, sum2)
+        return Pair(sum1.toString(), sum2.toString())
     }
 }

@@ -35,26 +35,26 @@ fun readInput(day: String): String {
 
 fun readAns(day: Int) = readAns(fmtDay(day))
 
-fun readAns(day: String): Pair<Long, Long> {
+fun readAns(day: String): Pair<String, String> {
     try {
         val str = File("src/main/resources/answer/$day.txt").readText()
-        val split = str.split(", ")
+        val split = str.split("\n")
 
-        return Pair(split[0].toLong(), split[1].toLong())
+        return Pair(split[0], split[1])
     } catch (_: Exception) {
-        return Pair(0, 0)
+        return Pair("0", "0")
     }
 }
 
-fun check(result: Long, answer: Long) {
-    if (answer == 0L) {
-        printlnUnknown("${result}")
+fun check(result: String, answer: String) {
+    if (answer == "0" || answer == "") {
+        printlnUnknown(result)
         return
     }
     if (result != answer) {
-        printlnErr("${result} != ${answer}")
+        printlnErr("$result != ${answer}")
     } else {
-        printlnOk("${result}")
+        printlnOk(result)
     }
 }
 

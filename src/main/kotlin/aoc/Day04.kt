@@ -5,7 +5,7 @@ import kotlin.math.min
 
 class Day04 : Day() {
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         var ans1 = 0L
         for (line in input.lines())
             ans1 += getMinRepeat(line)
@@ -13,7 +13,7 @@ class Day04 : Day() {
         val oneLine = input.replace("\n", "")
         val ans2 = getMinRepeat(oneLine)
 
-        return Pair(ans1, ans2)
+        return Pair(ans1.toString(), ans2.toString())
     }
 
     infix fun Char.match(other: Char): Boolean {

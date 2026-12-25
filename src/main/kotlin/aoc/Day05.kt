@@ -3,7 +3,7 @@ package aoc
 
 class Day05 : Day() {
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         val split = input.replace(" ", "")
             .trim('[', ']')
             .split("][")
@@ -24,7 +24,7 @@ class Day05 : Day() {
         }
         calc(0)
 
-        return Pair(numbers1.sum().toLong(), numbers2.sum().toLong())
+        return Pair(numbers1.sum().toString(), numbers2.sum().toString())
     }
 
     private fun toFunction(str: String): (Int) -> Int = when {

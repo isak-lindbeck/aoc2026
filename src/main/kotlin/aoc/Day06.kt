@@ -13,7 +13,7 @@ class Day06(
 ) : Day() {
 
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         val connections = parse(input)
 
         val corners = connections
@@ -71,7 +71,7 @@ class Day06(
         val targetPositionFixed = Pair(p1.first - fixedDelta.first, p1.second - fixedDelta.second)
         val concatenated = String.format("%d%d", targetPositionFixed.first, targetPositionFixed.second)
 
-        return Pair(middle.toLong(), concatenated.toLong())
+        return Pair(middle.toString(), concatenated)
     }
 
     infix fun MutableMap<Int, MutableList<Int>>.distancesFrom(id: Int): MutableMap<Int, Int> {

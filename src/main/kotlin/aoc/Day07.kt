@@ -8,7 +8,7 @@ class Day07 : Day() {
 
     data class NamedPos(val x: RealExpr, val y: RealExpr)
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
 
         val ctx = Context()
         val solver = ctx.mkSolver()
@@ -77,14 +77,14 @@ class Day07 : Day() {
         }
         val model: Model = solver.getModel()
 
-        fun getXY(pos: String): Long {
+        fun getXY(pos: String): String {
             try {
                 val p = named(pos)
                 val x = model.evaluate(p.x, false)
                 val y = model.evaluate(p.y, false)
-                return String.format("%s%s", x, y).toLong()
+                return String.format("%s,%s", x, y)
             } catch (_: Exception) {
-                return 0
+                return ""
             }
         }
 

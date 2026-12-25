@@ -3,12 +3,12 @@ package aoc
 
 class Day02 : Day() {
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         val sorted = input.toCharArray()
             .sortedBy("rvbgyo"::indexOf)
             .joinToString("")
 
-        return Pair(calc(input), calc(sorted))
+        return Pair(calc(input).toString(), calc(sorted).toString())
     }
 
     private fun calc(input: String): Long {

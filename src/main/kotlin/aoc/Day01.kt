@@ -2,7 +2,7 @@ package aoc
 
 class Day01 : Day() {
 
-    override fun solve(input: String): Pair<Long, Long> {
+    override fun solve(input: String): Pair<String, String> {
         val groupedByCount = input.lines()
             .groupingBy { it.toLong() }
             .eachCount()
@@ -21,6 +21,6 @@ class Day01 : Day() {
             .map { (key, _) -> key }
             .reduce { acc, i -> acc * i }
 
-        return Pair(ans1, ans2)
+        return Pair(ans1.toString(), ans2.toString())
     }
 }
