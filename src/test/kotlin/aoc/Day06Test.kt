@@ -23,8 +23,8 @@ class Day06Test {
                         8-3
                     """.trimIndent()
         )
-        Assertions.assertEquals(6, result.first)
-        Assertions.assertEquals(1222, result.second)
+        Assertions.assertEquals("6", result.first)
+        Assertions.assertEquals("1222", result.second)
     }
 
 }

@@ -32,8 +32,8 @@ class Day01Test {
         """.trimIndent()
         )
 
-        Assertions.assertEquals(186276, ans.first)
-        Assertions.assertEquals(193050, ans.second)
+        Assertions.assertEquals("186276", ans.first)
+        Assertions.assertEquals("193050", ans.second)
     }
 
 }

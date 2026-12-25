@@ -19,7 +19,7 @@ class Day07Test {
                     D is between E and B
                     """.trimIndent()
         )
-        Assertions.assertEquals(1018513797, result.first)
+        Assertions.assertEquals("10185,13797", result.first)
     }
 
 }

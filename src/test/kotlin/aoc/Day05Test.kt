@@ -8,8 +8,8 @@ class Day05Test {
     @Test
     fun solve() {
         val result = Day05().solve("[9] [*9] [/2] [1->9] [oct] [bksp]")
-        Assertions.assertEquals(4268, result.first)
-        Assertions.assertEquals(35332647, result.second)
+        Assertions.assertEquals("4268", result.first)
+        Assertions.assertEquals("35332647", result.second)
     }
 
 }

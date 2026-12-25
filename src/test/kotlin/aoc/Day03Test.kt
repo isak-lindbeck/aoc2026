@@ -12,8 +12,8 @@ class Day03Test {
     @MethodSource("scenarios")
     fun solve(answer1: Long, answer2: Long, input: String) {
         val result = Day03().solve(input.trimIndent())
-        Assertions.assertEquals(answer1, result.first)
-        Assertions.assertEquals(answer2, result.second)
+        Assertions.assertEquals(answer1.toString(), result.first)
+        Assertions.assertEquals(answer2.toString(), result.second)
     }
 
     companion object {
