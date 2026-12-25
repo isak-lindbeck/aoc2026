@@ -11,6 +11,7 @@ fun main() {
         Day04(),
         Day05(),
         Day06(),
+        Day07(),
     )
 
     for (day in days.size ..days.size) {
