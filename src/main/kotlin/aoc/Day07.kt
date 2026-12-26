@@ -14,9 +14,11 @@ class Day07 : Day() {
         val solver = ctx.mkSolver()
 
         val named = { s: String -> NamedPos(ctx.mkRealConst("x_$s"), ctx.mkRealConst("y_$s")) }
-        val eq = ctx::mkEq
-        val add = { v1: Maths, v2: Maths -> ctx.mkAdd(v1, v2) }
-        val div = { v1: Maths, v2: Maths -> ctx.mkDiv(v1, v2) }
+        
+        infix fun Maths.eq(that: Maths): BoolExpr = ctx.mkEq(this, that)
+        infix fun Maths.add(that: Maths): Maths = ctx.mkAdd(this, that)
+        infix fun Maths.div(that: Maths): Maths = ctx.mkDiv(this, that)
+
         fun String.asReal(): RatNum = ctx.mkReal(toInt())
         fun Int.asReal(): RatNum = ctx.mkReal(this)
 
@@ -29,8 +31,8 @@ class Day07 : Day() {
             val atY = split2[1].asReal()
 
             solver.add(
-                eq(at.x, atX),
-                eq(at.y, atY)
+                at.x eq atX,
+                at.y eq atY
             )
         }
 
@@ -44,8 +46,8 @@ class Day07 : Day() {
             val dy = split2[1].asReal()
 
             solver.add(
-                eq(to.x, add(from.x, dx)),
-                eq(to.y, add(from.y, dy))
+                to.x eq (from.x add dx),
+                to.y eq (from.y add dy)
             )
         }
 
@@ -58,8 +60,8 @@ class Day07 : Day() {
             val to = named(split2[1])
 
             solver.add(
-                eq(between.x, div(add(from.x, to.x), 2.asReal())),
-                eq(between.y, div(add(from.y, to.y), 2.asReal()))
+                between.x eq ((from.x add to.x) div 2.asReal()),
+                between.y eq ((from.y add to.y) div 2.asReal()),
             )
         }
 
@@ -90,7 +92,7 @@ class Day07 : Day() {
 
         val ans1 = getXY("SHOVEL")
         val ans2 = getXY("X")
-        
+
         ctx.close()
 
         return Pair(ans1, ans2)
