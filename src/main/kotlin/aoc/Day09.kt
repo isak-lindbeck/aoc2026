@@ -24,35 +24,6 @@ class Day09 : Day() {
         )
     }
 
-    private fun repairFully(original: CharMatrix): CharMatrix {
-        var matrix = original
-        while (matrix.findFirst('.') != null) {
-            val hasTwoCandidates = mutableMapOf<Point, Set<Char>>()
-            matrix.forEach({ point, char ->
-                if (char == '.') {
-                    val candidates = matrix.getCandidates(point)
-                    if (candidates.size == 2)
-                        hasTwoCandidates[point] = candidates
-                }
-            })
-            for ((point, candidates) in hasTwoCandidates) {
-                val clone1 = matrix.clone()
-                val clone2 = matrix.clone()
-                clone1[point] = candidates.first()
-                clone2[point] = candidates.last()
-                repairPartial(clone1)
-                repairPartial(clone2)
-                val valid1 = clone1.mayBeValidLoop(point)
-                val valid2 = clone2.mayBeValidLoop(point)
-                if (valid1 && !valid2)
-                    matrix = clone1
-                if (valid2 && !valid1)
-                    matrix = clone2
-            }
-        }
-        return matrix
-    }
-
     fun repairPartial(matrix: CharMatrix): Boolean {
         var done = false
         while (!done) {
@@ -73,6 +44,33 @@ class Day09 : Day() {
         }
 
         return true
+    }
+
+    private fun repairFully(original: CharMatrix): CharMatrix {
+        var matrix = original
+        while (matrix.findFirst('.') != null) {
+            for ((point, _) in matrix) {
+                if (matrix[point] != '.') continue
+                val candidates = matrix.getCandidates(point)
+                if (candidates.size != 2) continue
+                
+                val clone1 = matrix.clone()
+                val clone2 = matrix.clone()
+                clone1[point] = candidates.first()
+                clone2[point] = candidates.last()
+                repairPartial(clone1)
+                repairPartial(clone2)
+                val valid1 = clone1.mayBeValidLoop(point)
+                val valid2 = clone2.mayBeValidLoop(point)
+                if (valid1 && !valid2) {
+                    matrix = clone1
+                }
+                if (valid2 && !valid1) {
+                    matrix = clone2
+                }
+            }
+        }
+        return matrix
     }
     
     fun CharMatrix.getCandidates(point: Point): Set<Char> {
