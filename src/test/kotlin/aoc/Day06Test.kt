@@ -1,5 +1,6 @@
 package aoc
 
+import aoc.utils.Point
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 
@@ -8,9 +9,8 @@ class Day06Test {
     @Test
     fun solve() {
         val result = Day06(
-            p1 = Pair(11,20),
-            p2 = Pair(10,22),
-            p3 = Pair(12,20),
+            p1 = Point(11, 20),
+            p2 = Point(10, 22),
             target = 7,
         ).solve(
             """

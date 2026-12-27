@@ -1,14 +1,14 @@
 package aoc
 
+import aoc.utils.Point
 import java.util.function.Function
 import kotlin.math.absoluteValue
 import kotlin.math.sign
 import kotlin.math.sqrt
 
 class Day06(
-    val p1: Pair<Int, Int> = Pair(47, 30),
-    val p2: Pair<Int, Int> = Pair(29, 59),
-    val p3: Pair<Int, Int> = Pair(56, 35),
+    val p1: Point = Point(47, 30),
+    val p2: Point = Point(29, 59),
     val target: Int = 2026,
 ) : Day() {
 
@@ -17,10 +17,9 @@ class Day06(
         val connections = parse(input)
 
         val corners = connections
-            .filter({ (key, value) -> value.size == 2 })
-            .map { (key, value) -> key }
+            .filter({ (_, value) -> value.size == 2 })
+            .map { (key, _) -> key }
             .toMutableList()
-
 
         val discardedCorner = corners.random()
         corners.remove(discardedCorner)
@@ -30,46 +29,43 @@ class Day06(
         val topLeftCorner = corners[0]
         val bottomRightCorner = corners[1]
 
-
         val distancesFromOrigo = connections.distancesFrom(origoCorner)
         val distancesFromTop = connections.distancesFrom(topLeftCorner)
         val distancesFromRight = connections.distancesFrom(bottomRightCorner)
 
         val middle = connections
-            .map { (key, value) -> key }
+            .map { (key, _) -> key }
             .find({ key -> distancesFromOrigo[key] == distancesFromTop[key] && distancesFromTop[key] == distancesFromRight[key] })!!
 
         val side = sqrt(connections.size.toDouble()).toInt() - 1
-        fun findGridXY(id: Int): Pair<Int, Int> {
+        fun findGridXY(id: Int): Point {
             val x = (distancesFromOrigo[id]!! + distancesFromTop[id]!! - side) / 2
             val y = (distancesFromOrigo[id]!! + distancesFromRight[id]!! - side) / 2
-            return Pair(x, y)
+            return Point(x, y)
         }
 
         val p1Grid = findGridXY(1)
         val p2Grid = findGridXY(2)
         val pTargetGrid = findGridXY(target)
 
-        val gridDeltaOneToTwo = Pair(p1Grid.first - p2Grid.first, p1Grid.second - p2Grid.second)
-        val alignedDeltaOneToTwo = Pair(p1.first - p2.first, p1.second - p2.second)
+        val gridDeltaOneToTwo = p1Grid - p2Grid
+        val alignedDeltaOneToTwo = p1 - p2
 
-        var deltaXAligner = Pair(gridDeltaOneToTwo.first.sign * alignedDeltaOneToTwo.first.sign, 0)
-        var deltaYAligner = Pair(0, gridDeltaOneToTwo.second.sign * alignedDeltaOneToTwo.second.sign)
+        var deltaXAligner = Point(gridDeltaOneToTwo.x.sign * alignedDeltaOneToTwo.x.sign, 0)
+        var deltaYAligner = Point(0, gridDeltaOneToTwo.y.sign * alignedDeltaOneToTwo.y.sign)
 
-        if (gridDeltaOneToTwo.first.absoluteValue != alignedDeltaOneToTwo.first.absoluteValue) {
-            deltaXAligner = Pair(0, gridDeltaOneToTwo.second.sign * alignedDeltaOneToTwo.first.sign)
-            deltaYAligner = Pair(gridDeltaOneToTwo.first.sign * alignedDeltaOneToTwo.second.sign, 0)
+        if (gridDeltaOneToTwo.x.absoluteValue != alignedDeltaOneToTwo.x.absoluteValue) {
+            deltaXAligner = Point(0, gridDeltaOneToTwo.y.sign * alignedDeltaOneToTwo.x.sign)
+            deltaYAligner = Point(gridDeltaOneToTwo.x.sign * alignedDeltaOneToTwo.y.sign, 0)
         }
 
+        val gridDeltaOneToTarget = Point(p1Grid.x - pTargetGrid.x, p1Grid.y - pTargetGrid.y)
+        val dx = gridDeltaOneToTarget * deltaXAligner
+        val dy = gridDeltaOneToTarget * deltaYAligner
+        val fixedDelta = Point(dx.x + dx.y, dy.x + dy.y)
 
-        val gridDeltaOneToTarget = Pair(p1Grid.first - pTargetGrid.first, p1Grid.second - pTargetGrid.second)
-        val fixedDelta = Pair(
-            gridDeltaOneToTarget.first * deltaXAligner.first + gridDeltaOneToTarget.second * deltaXAligner.second,
-            gridDeltaOneToTarget.first * deltaYAligner.first + gridDeltaOneToTarget.second * deltaYAligner.second
-        )
-
-        val targetPositionFixed = Pair(p1.first - fixedDelta.first, p1.second - fixedDelta.second)
-        val concatenated = String.format("%d%d", targetPositionFixed.first, targetPositionFixed.second)
+        val targetPositionFixed = p1 - fixedDelta
+        val concatenated = String.format("%d%d", targetPositionFixed.x, targetPositionFixed.y)
 
         return Pair(middle.toString(), concatenated)
     }
@@ -79,11 +75,11 @@ class Day06(
 
         val distancesFrom = mutableMapOf<Int, Int>()
         var queue = mutableListOf<Int>()
-        distancesFrom.put(id, 0)
+        distancesFrom[id] = 0
         queue.addAll(connections.remove(id)!!)
 
         var dist = 1
-        while (connections.size > 0) {
+        while (connections.isNotEmpty()) {
             val nextQueue = mutableListOf<Int>()
             while (queue.isNotEmpty()) {
                 val nextId = queue.removeLast()
@@ -99,7 +95,6 @@ class Day06(
 
         return distancesFrom
     }
-
 
     private fun parse(input: String): MutableMap<Int, MutableList<Int>> {
         val connections = mutableMapOf<Int, MutableList<Int>>()
