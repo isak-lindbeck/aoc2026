@@ -1,13 +1,13 @@
 package aoc.utils
 
-data class Entry(val point: Point, val value: Char)
+data class Entry(val point: Point, val char: Char)
 
 class CharMatrix(val charArray: CharArray, val width: Int, val height: Int, val default: Char?) : Iterable<Entry> {
 
     constructor(width: Int, height: Int, default: Char?) : this(
         "$default".repeat(width * height).toCharArray(),
-        height,
         width,
+        height,
         default
     )
 
@@ -49,7 +49,7 @@ class CharMatrix(val charArray: CharArray, val width: Int, val height: Int, val 
 
     override fun toString(): String {
         return (0..<height)
-            .map { i -> charArray.sliceArray(i * width..<i * width + height).joinToString("") }
+            .map { i -> charArray.sliceArray(i * width..<i * width + width).joinToString("") }
             .joinToString("\n")
     }
 
@@ -95,6 +95,10 @@ class CharMatrix(val charArray: CharArray, val width: Int, val height: Int, val 
 
     override fun iterator(): Iterator<Entry> {
         return CharMatrixIterator(this)
+    }
+
+    fun asSequence(): Sequence<Entry> {
+        return Sequence { iterator() }
     }
 
 }

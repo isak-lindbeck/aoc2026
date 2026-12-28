@@ -14,6 +14,7 @@ fun main() {
         Day07(),
         Day08(),
         Day09(),
+        Day10(),
     )
 
     for (day in days.size ..days.size) {
@@ -32,7 +33,7 @@ private fun fmtDay(day: Int): String = "day${day.toString().padStart(2, '0')}"
 fun readInput(day: Int) = readInput(fmtDay(day))
 
 fun readInput(day: String): String {
-    return File("src/main/resources/inputs/$day.txt").readText()
+    return File("src/main/resources/inputs/$day.txt").readText().trim()
 }
 
 fun readAns(day: Int) = readAns(fmtDay(day))
