@@ -4,44 +4,15 @@ import aoc.utils.CharMatrix
 import aoc.utils.Dir
 import aoc.utils.Point
 import java.util.PriorityQueue
-import kotlin.Char
-import kotlin.Int
-import kotlin.Pair
-import kotlin.String
 import kotlin.collections.ArrayDeque
-import kotlin.collections.List
-import kotlin.collections.Map
-import kotlin.collections.MutableMap
-import kotlin.collections.component1
-import kotlin.collections.component2
-import kotlin.collections.filter
-import kotlin.collections.getValue
-import kotlin.collections.isNotEmpty
-import kotlin.collections.listOf
-import kotlin.collections.map
-import kotlin.collections.maxOf
-import kotlin.collections.mutableListOf
-import kotlin.collections.mutableMapOf
-import kotlin.collections.set
 import kotlin.collections.sortBy
-import kotlin.collections.toMutableMap
-import kotlin.collections.toSet
-import kotlin.sequences.filter
-import kotlin.sequences.map
-import kotlin.to
 
 
 class Day10 : Day() {
 
-    val edges = listOf(
-        Dir.UP,
-        Dir.RIGHT,
-        Dir.DOWN,
-        Dir.LEFT,
-    )
+    val edges = listOf(Dir.UP, Dir.RIGHT, Dir.DOWN, Dir.LEFT)
 
     override fun solve(input: String): Pair<String, String> {
-
         val matrices = input.split("\n\n")
             .map { s -> CharMatrix(s, '#') }
             .toSet()
@@ -50,10 +21,7 @@ class Day10 : Day() {
         var ans2 = 1L
         for (matrix in matrices) {
             val distances = djikstra(matrix)
-            ans1 *= matrix.asSequence()
-                .filter { (_, char) -> char == '@' }
-                .sumOf { (point, _) -> distances[point]!! }
-
+            ans1 *= matrix.getPointsAtChar('@').sumOf { point -> distances.getValue(point) }
             ans2 *= aStar(matrix, costs = distances)
         }
 
@@ -66,17 +34,15 @@ class Day10 : Day() {
     fun djikstra(matrix: CharMatrix): MutableMap<Point, Int> {
         val queue = ArrayDeque<Point>()
         val dist = mutableMapOf<Point, Int>()
-        val prev = mutableMapOf<Point, Point>()
 
-        for ((point, char) in matrix) {
-            if (char == '#') continue
-            dist[point] = Int.MAX_VALUE - 10_000
+        matrix.filter { (_, char) -> char != '#' }
+            .forEach { (point, _) ->
+            dist[point] = Int.MAX_VALUE
             queue.add(point)
         }
 
-        matrix.asSequence()
-            .filter { (_, char) -> char == 'S' }
-            .forEach { (point, _) ->
+        matrix.getPointsAtChar('S')
+            .forEach { point ->
                 queue.add(point)
                 dist[point] = 0
             }
@@ -87,13 +53,9 @@ class Day10 : Day() {
 
             for (dir in edges) {
                 val next = current + dir
-                val ch = matrix[next]
-                if (ch == '#') continue
+                if (matrix[next] == '#') continue
                 val alt = dist.getValue(current) + 1
-                if (alt < dist.getValue(next)) {
-                    dist[next] = alt
-                    prev[next] = current
-                }
+                if (alt < dist.getValue(next)) dist[next] = alt
             }
         }
 
@@ -101,22 +63,13 @@ class Day10 : Day() {
         return distFiltered
     }
 
-    fun CharMatrix.getPointsAtChar(ch: Char): List<Point> {
-        return this.asSequence()
-            .filter { (_, char) -> char == ch }
-            .map { (point, _) -> point }
-            .sortedBy { point -> (point.x * 10000) + point.y }
-            .toList()
-    }
-    
     fun aStar(matrix: CharMatrix, costs: Map<Point, Int>): Int {
         fun hueristic(points: List<Point>): Int = points.maxOf(costs::getValue)
-        
-        val fScore = mutableMapOf<List<Point>, Int>()
-        val steps = mutableMapOf<List<Point>, Int>()
 
         val goal = matrix.getPointsAtChar('S')
         val start = matrix.getPointsAtChar('@')
+        val fScore = mutableMapOf<List<Point>, Int>()
+        val steps = mutableMapOf<List<Point>, Int>()
         fScore[start] = 0
         steps[start] = 0
 
@@ -129,15 +82,7 @@ class Day10 : Day() {
             if (current == goal) return stepCount
 
             for (dir in edges) {
-                val next = mutableListOf<Point>()
-                for (point in current) {
-                    val neighbour = point + dir
-                    if (matrix[neighbour] == '#') {
-                        next.add(point)
-                    } else {
-                        next.add(neighbour)
-                    }
-                }
+                val next = matrix.getNext(current, dir)
                 if (current == next) continue
 
                 val nextStepCount = stepCount + 1
@@ -150,5 +95,18 @@ class Day10 : Day() {
             }
         }
         throw UnknownError("Failed to find goal")
+    }
+
+    fun CharMatrix.getPointsAtChar(ch: Char): List<Point> {
+        return this.filter { (_, char) -> char == ch }
+            .map { (point, _) -> point }
+            .sortedBy { point -> point.x }
+            .toList()
+    }
+
+    fun CharMatrix.getNext(points: List<Point>, dir: Dir): List<Point> {
+        return points.map { point ->
+            if (this[point + dir] == '#') point else point + dir
+        }
     }
 }
