@@ -37,9 +37,9 @@ class Day10 : Day() {
 
         matrix.filter { (_, char) -> char != '#' }
             .forEach { (point, _) ->
-            dist[point] = Int.MAX_VALUE
-            queue.add(point)
-        }
+                dist[point] = Int.MAX_VALUE
+                queue.add(point)
+            }
 
         matrix.getPointsAtChar('S')
             .forEach { point ->
